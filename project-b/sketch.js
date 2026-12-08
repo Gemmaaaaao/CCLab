@@ -246,7 +246,7 @@ class Ripple {
     if (this.size > 120) {
       this.size = 0;
       if (lakeTransition) {
-        this.alpha -= 10;
+        this.alpha -= 15;
       }
 
     }
