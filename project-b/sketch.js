@@ -95,7 +95,7 @@ async function setup() {
 
   txtX = width / 2;
   txtY = height / 2;
-  txtDuration = 180;
+  txtDuration = 300;
   textDuration2 = 0;
   txtDuration3 = 0;
   txtDuration4 = 0;
@@ -129,6 +129,12 @@ function draw() {
 
 function lakeScene() {
   lakeMusic();
+  background(255);
+
+  if (lakeTransition) {
+    lakeDisappeared += 0.005;
+    lakeDisappeared = constrain(lakeDisappeared, 0, 1);
+  }
 
   for (let i = 0; i < height; i++) {
     let amt = map(i, 0, height, 0, 1);
@@ -147,9 +153,11 @@ function lakeScene() {
       let c = lerpColor(
         lakeColor,
         SeameadowColor,
-        lakeDisappeared / 255
+        lakeDisappeared
       );
     }
+
+
 
     stroke(c);
     line(0, i, width, i);
@@ -201,22 +209,24 @@ function lakeScene() {
   if (goneflowers >= 90) {
     lakeTransition = true;
   }
-  if (lakeTransition) {
-    lakeDisappeared++;
-
-    if (lakeDisappeared > 255) {
-
-      music.stop();
-      rain.stop();
-      water.stop();
-
-      scene = 2;
 
 
-    }
+
+
+
+  if (lakeDisappeared == 1) {
+
+    music.stop();
+    rain.stop();
+    water.stop();
+
+    scene = 2;
+
 
   }
+
 }
+
 
 
 function lakeMusic() {
@@ -253,13 +263,15 @@ class Ripple {
 
   }
   display() {
-    push()
-    noFill();
-    stroke(255, this.alpha);
-    strokeWeight(5);
+    for (let i = 0; i < 3; i++) {
+      push()
+      noFill();
+      stroke(255, this.alpha - i * 30);
+      strokeWeight(5);
 
-    circle(this.x, this.y, this.size);
-    pop()
+      circle(this.x, this.y, this.size + i * 45);
+      pop()
+    }
 
 
   }
@@ -442,6 +454,11 @@ function SeameadowScene() {
   background(255);
   SeameadowMusic();
 
+  if (SeameadowTransition) {
+    SeameadowDisappeared += 0.005;
+    SeameadowDisappeared = constrain(SeameadowDisappeared, 0, 1);
+  }
+
   let topColor = color(190, 224, 235);
   let middleColor = color(132, 195, 207);
   let bottomColor = color(75, 145, 164);
@@ -456,20 +473,21 @@ function SeameadowScene() {
       c = lerpColor(middleColor, bottomColor, (amt - 0.5) * 2);
     }
 
+
     if (SeameadowTransition) {
-      SeameadowDisappeared++;
-    }
-    if (SeameadowDisappeared > 255) {
       let urbanColor = color(65, 75, 125);
-      c = lerpColor(c, urbanColor, SeameadowDisappeared / 255);
+      c = lerpColor(c, urbanColor, SeameadowDisappeared);
+    }
+
+    stroke(c);
+    line(0, i, width, i);
+
+    if (SeameadowDisappeared == 1) {
       music2.stop();
       rain.stop();
       water.stop();
       scene = 3;
     }
-
-    stroke(c);
-    line(0, i, width, i);
   }
 
 
@@ -514,6 +532,8 @@ class grass {
 
   }
 
+
+
   display() {
 
     for (let i = 0; i < width; i += 13) {
@@ -523,6 +543,7 @@ class grass {
 
       let noiseValue = (noise(this.freq) - 0.5) * 2 * this.amp;
       this.newy = this.orginaly + noiseValue;
+
 
       let colorIndex = floor(noise(this.x * 0.01 + this.offset * 0.35) * this.greens.length);
 
@@ -550,9 +571,13 @@ class grass {
       } else {
         this.currentColor[i] = this.originalColor[i];
       }
+      if (SeameadowTransition) {
+        fill(red(this.currentColor[i]), green(this.currentColor[i]), blue(this.currentColor[i]), map(SeameadowDisappeared, 0, 1, 255, 0));
+      }
+      else {
 
-      fill(this.currentColor[i]);
-
+        fill(this.currentColor[i]);
+      }
 
       noStroke();
       circle(this.x, this.newy, 10);
@@ -560,6 +585,8 @@ class grass {
 
   }
 }
+
+
 
 function urbanScene() {
   urbanMusic();
@@ -734,7 +761,7 @@ function mousePressed() {
 function darkScene() {
   background(0);
   if (txtDuration > 0) {
-    let a = map(txtDuration, 180, 0, 255, 0);
+    let a = map(txtDuration, 300, 0, 255, 0);
 
     fill(255, a);
     textSize(32);
@@ -744,14 +771,14 @@ function darkScene() {
     txtDuration--;
 
     if (txtDuration == 0) {
-      txtDuration2 = 180;
+      txtDuration2 = 300;
     }
     return;
 
   }
 
   if (txtDuration2 > 0) {
-    let a = map(txtDuration2, 180, 0, 255, 0);
+    let a = map(txtDuration2, 300, 0, 255, 0);
 
     fill(255, a);
     textAlign(CENTER, CENTER);
@@ -760,7 +787,7 @@ function darkScene() {
     txtDuration2--;
 
     if (txtDuration2 == 0) {
-      txtDuration3 = 180;
+      txtDuration3 = 300;
     }
     return;
 
@@ -768,7 +795,7 @@ function darkScene() {
 
   if (txtDuration3 > 0) {
 
-    let a = map(txtDuration3, 180, 0, 255, 0);
+    let a = map(txtDuration3, 300, 0, 255, 0);
 
     fill(255, a);
     textAlign(CENTER, CENTER);
@@ -777,7 +804,7 @@ function darkScene() {
     txtDuration3--;
 
     if (txtDuration3 == 0) {
-      txtDuration4 = 180;
+      txtDuration4 = 300;
     }
     return;
 
@@ -785,7 +812,7 @@ function darkScene() {
 
   if (txtDuration4 > 0) {
 
-    let a = map(txtDuration4, 180, 0, 255, 0);
+    let a = map(txtDuration4, 300, 0, 255, 0);
 
     fill(255, a);
     textAlign(CENTER, CENTER);
@@ -794,16 +821,16 @@ function darkScene() {
     txtDuration4--;
 
     if (txtDuration4 == 0) {
-      txtDuration5 = 180;
+      txtDuration5 = 300;
     }
     return;
 
   }
 
   if (txtDuration5 > 0) {
-    txtDuration5 = 180;
+    txtDuration5 = 300;
     if (txtDuration5 > 0) {
-      let a = map(txtDuration5, 180, 0, 255, 0);
+      let a = map(txtDuration5, 300, 0, 255, 0);
 
       fill(255, a);
       textAlign(CENTER, CENTER);
