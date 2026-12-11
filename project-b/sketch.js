@@ -561,7 +561,7 @@ class grass {
         this.activeFlowerColors[i] = random(this.flowerColors);
         this.flowerTime[i] = 50;
         this.swipe++;
-        if (this.swipe > 75) {
+        if (this.swipe > 74) {
           SeameadowTransition = true;
         }
       }
