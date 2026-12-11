@@ -3,6 +3,8 @@ let lakeTransition = false;
 let SeameadowTransition = false;
 let lakeDisappeared = 0;
 let SeameadowDisappeared = 0;
+let urbanTransition = false;
+let urbanDisappeared = 0;
 
 let flows = [];
 let ripps = [];
@@ -559,7 +561,7 @@ class grass {
         this.activeFlowerColors[i] = random(this.flowerColors);
         this.flowerTime[i] = 50;
         this.swipe++;
-        if (this.swipe > 65) {
+        if (this.swipe > 80) {
           SeameadowTransition = true;
         }
       }
@@ -606,6 +608,17 @@ function urbanScene() {
   for (let i = 0; i < fallingflowers.length; i++) {
     fallingflowers[i].update();
     fallingflowers[i].display();
+  }
+  if (clickCount >= 35) {
+    urbanTransition = true;
+  }
+  if (urbanTransition) {
+    urbanDisappeared += 0.005;
+    urbanDisappeared = constrain(urbanDisappeared, 0, 1);
+  }
+
+  if (urbanDisappeared >= 1) {
+    scene = 4;
   }
 
 }
@@ -672,6 +685,7 @@ class Window {
     this.click = false;
     this.offset = random(0, 10);
 
+
   }
   checkclick() {
 
@@ -685,27 +699,28 @@ class Window {
 
       clickCount++;
 
-      if (clickCount >= 35) {
-        scene = 4;
-      }
+
 
     }
   }
   display() {
     if (!this.click) {
+
       let brightness = map(sin(frameCount * 0.5 + this.offset), -1, 1, 150, 255);
+      let fading = map(urbanDisappeared, 0, 1, 1, 0);
 
 
       blendMode(ADD);
-      fill(255, 50);
+      fill(255, 50 * fading);
       rect(this.x - 4, this.y - 4, 13, 13);
       blendMode(BLEND);
-      fill(255, brightness);
+      fill(255, brightness * fading);
       rect(this.x, this.y, 8, 8);
 
     }
-  }
 
+
+  }
 }
 
 class Flower2 {
